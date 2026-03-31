@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events javascript</title>
+    <style>
+     body{
+        font-family: Arial, Helvetica, sans-serif;
+        text-align: center;
+        margin-top: 40px;
+     }
+     button{
+        padding: 10px 20px;
+        margin: 10px;
+        font-size: 16px;
+     }
+     #box{
+        width: 200px;
+        height: 100px;
+        background: green;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 20px auto;
+     }
+
+
+    </style>
+</head>
+<body>
+    <h2>Javascript Event Examples</h2>
+
+    <!--click event-->
+    <button onclick="clickEvent()">click me</button>
+    <p id="clickText"></p>
+
+    <!--mouse event-->
+    <div id="box" onmouseover="mouseOverEvent()" onmouseout="mouseOutEvent()">Hover mouse here</div>
+
+    <!--Key press event-->
+    <input type="text" id="keyboard" onkeypress="keyPressEvent()" placeholder="Type something">
+    <p id="keyText"></p>
+
+    <!--input event-->
+    <input type="text" oninput="inputEvent(this)" placeholder="live typing">
+    <p id="keyText"></p>
+
+    <!--input event-->
+    <select onchange="changeEvent(this)">
+      <option>select course</option>
+      <option>java</option>
+      <option>javascript</option>
+      <option>python</option>
+
+    </select>
+    <p id="changeText"></p>
+
+    <script>
+        function clickEvent(){
+            document.getElementById("clickText").innerHTML="button clicked!";
+        }
+
+        function mouseOverEvent(){
+            document.getElementById("box").style.background="orange";
+        }
+
+       function mouseOutEvent(){
+        document.getElementById("box").style.background="green";
+       }
+
+       function keyPressEvent(){
+        document.getElementById("keyText").innerHTML="key pressed";
+       }
+
+       function inputEvent(element){
+        document.getElementById("keyText").innerHTML="you typed:"+element.value;
+       }
+       function changeEvent(element){
+        document.getElementById("changeText").innerHTML="selected:"+element.value;
+       }
+
+    </script>
+</body>
+</html>
